@@ -1,33 +1,172 @@
-!DOCTYPE html
-html lang=pt-BR
-head
-  meta charset=UTF-8
-  titleMeu Sitetitle
-  style
-    body {
-      font-family Arial;
-      background #0f172a;
-      color white;
-      text-align center;
-      padding 50px;
-    }
-    h1 {
-      color #38bdf8;
-    }
-    .box {
-      background #1e293b;
-      padding 20px;
-      border-radius 10px;
-      display inline-block;
-    }
-  style
-head
-body
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Sylvarion System</title>
 
-  div class=box
-    h1🚀 Meu primeiro siteh1
-    pEstá funcionando online!p
-  div
+<style>
+body {
+  margin: 0;
+  font-family: "Courier New", monospace;
+  background: radial-gradient(circle at center, #020617, #000);
+  color: #38bdf8;
+}
 
-body
-html
+/* HEADER */
+header {
+  background: #020617;
+  padding: 15px;
+  border-bottom: 1px solid #38bdf8;
+  text-align: center;
+  font-size: 22px;
+  letter-spacing: 2px;
+}
+
+/* MENU */
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  background: #020617;
+  padding: 10px;
+  border-bottom: 1px solid #1e293b;
+}
+
+nav button {
+  background: transparent;
+  border: 1px solid #38bdf8;
+  color: #38bdf8;
+  padding: 8px 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+nav button:hover {
+  background: #38bdf8;
+  color: #000;
+}
+
+/* CONTEÚDO */
+.container {
+  padding: 30px;
+  text-align: center;
+}
+
+/* TERMINAL */
+.terminal {
+  background: #020617;
+  border: 1px solid #38bdf8;
+  padding: 20px;
+  width: 80%;
+  margin: auto;
+  text-align: left;
+  height: 200px;
+  overflow: auto;
+}
+
+.blink {
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ANIMAÇÃO GRID */
+.grid {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(#0ea5e9 1px, transparent 1px),
+                    linear-gradient(90deg, #0ea5e9 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.05;
+  z-index: -1;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="grid"></div>
+
+<header>
+  SYLVARION // SECURE SYSTEM
+</header>
+
+<nav>
+  <button onclick="mostrar('home')">Home</button>
+  <button onclick="mostrar('agendamento')">Agendamento</button>
+  <button onclick="mostrar('clientes')">Clientes</button>
+  <button onclick="mostrar('atas')">Atas</button>
+</nav>
+
+<div class="container" id="conteudo">
+
+  <div id="home">
+    <h2>🔐 Sistema Ativo</h2>
+    <p>Status: ONLINE</p>
+
+    <div class="terminal" id="terminal">
+      > Inicializando sistema...<br>
+    </div>
+  </div>
+
+  <div id="agendamento" style="display:none">
+    <h2>📅 Agendamentos</h2>
+    <p>Área em construção...</p>
+  </div>
+
+  <div id="clientes" style="display:none">
+    <h2>👤 Clientes</h2>
+    <p>Área em construção...</p>
+  </div>
+
+  <div id="atas" style="display:none">
+    <h2>📄 Atas</h2>
+    <p>Área em construção...</p>
+  </div>
+
+</div>
+
+<script>
+
+/* TROCAR TELAS */
+function mostrar(tela) {
+  document.querySelectorAll('#conteudo > div').forEach(div => {
+    div.style.display = 'none';
+  });
+  document.getElementById(tela).style.display = 'block';
+}
+
+/* ANIMAÇÃO TERMINAL */
+const terminal = document.getElementById("terminal");
+
+const mensagens = [
+  "Conectando ao servidor...",
+  "Verificando credenciais...",
+  "Acesso autorizado.",
+  "Carregando módulos...",
+  "Sistema pronto."
+];
+
+let i = 0;
+
+function escrever() {
+  if (i < mensagens.length) {
+    terminal.innerHTML += "> " + mensagens[i] + "<br>";
+    terminal.scrollTop = terminal.scrollHeight;
+    i++;
+    setTimeout(escrever, 1000);
+  } else {
+    terminal.innerHTML += "> _<span class='blink'>|</span>";
+  }
+}
+
+escrever();
+
+</script>
+
+</body>
+</html>
